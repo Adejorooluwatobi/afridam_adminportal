@@ -1,0 +1,15 @@
+<div id="page-app" class="page active">
+  <div id="sidebar-overlay" 
+       (click)="closeMob()" 
+       [class.visible]="isMobOpen"></div>
+  
+  <app-sidebar [isOpen]="isMobOpen" [isCollapsed]="isCollapsed"></app-sidebar>
+  
+  <div id="main" [class.sb-collapsed]="isCollapsed">
+    <app-header (toggleSidebar)="handleSbBtn()" [pageTitle]="currentPageTitle"></app-header>
+    
+    <div id="content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

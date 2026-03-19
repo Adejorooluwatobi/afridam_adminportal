@@ -1,0 +1,28 @@
+<div id="page-signin" class="page active">
+  <div class="signin-card">
+    <div style="margin-bottom:26px;">
+      <div class="brand" style="margin-bottom:5px;">⬡ Afridam</div>
+      <h2 style="font-size:21px;margin-bottom:4px;">Welcome back</h2>
+      <p style="font-size:13px;color:var(--muted);">Sign in to your admin dashboard</p>
+    </div>
+    <div class="input-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="admin@company.com" value="admin@Afridam.com"/>
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" placeholder="••••••••" value="password"/>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;font-size:13px;">
+      <label style="display:flex;align-items:center;gap:7px;cursor:pointer;color:var(--muted);">
+        <input type="checkbox" checked style="accent-color:var(--accent);"/>
+        Remember me
+      </label>
+      <span style="color:var(--accent);cursor:pointer;font-weight:600;">Forgot password?</span>
+    </div>
+    <button class="btn-primary" (click)="signIn()">Sign In →</button>
+    <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--muted);">
+      Afridam v2.4 · 256-bit SSL
+    </div>
+  </div>
+</div>

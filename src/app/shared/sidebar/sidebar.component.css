@@ -1,0 +1,2 @@
+#sidebar.collapsed { width: 70px; }
+#sidebar.mob-open { transform: translateX(0); }

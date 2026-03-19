@@ -1,0 +1,25 @@
+.dd-menu { 
+  display: none; 
+  position: absolute; 
+  top: 100%; 
+  right: 0; 
+  background: var(--card-bg); 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  min-width: 180px; 
+  margin-top: 8px; 
+  z-index: 100;
+}
+.dd-menu.active { display: block; }
+.prof-chev.rotated { transform: rotate(180deg); }
+.mob-search-bar {
+  display: none;
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 100%;
+  background: var(--bg);
+  align-items: center;
+  padding: 0 20px;
+  z-index: 101;
+  gap: 10px;
+}
+.mob-search-bar.active { display: flex; }

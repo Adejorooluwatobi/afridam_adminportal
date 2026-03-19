@@ -1,0 +1,50 @@
+/* ═══ THEME TOKENS ═══ */
+[data-theme="dark"] {
+  --bg: #0b0f1a;
+  --surface: #111827;
+  --surface2: #1a2235;
+  --surface3: #1e293b;
+  --border: #1e2d45;
+  --accent: #f59e0b;
+  --accent2: #fbbf24;
+  --text: #e2e8f0;
+  --text2: #cbd5e1;
+  --muted: #64748b;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --signin-grad: radial-gradient(ellipse at 30% 60%, #1a2a4a 0%, #0b0f1a 65%);
+}
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface2: #f8fafc;
+  --surface3: #f1f5f9;
+  --border: #e2e8f0;
+  --accent: #d97706;
+  --accent2: #f59e0b;
+  --text: #0f172a;
+  --text2: #1e293b;
+  --muted: #94a3b8;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --signin-grad: radial-gradient(ellipse at 30% 60%, #dbeafe 0%, #f1f5f9 65%);
+}
+
+/* ═══ BASE RESET ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background .25s, color .25s;
+}
+
+h1, h2, h3 { font-family: 'Syne', sans-serif; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ═══ PAGE SYSTEM ═══ */
+.page { display: none; }
+.page.active { display: flex; }
