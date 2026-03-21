@@ -1,0 +1,48 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search categories..."/>
+  </div>
+  <button class="btn-ac" (click)="navigate('/categories/new')">
+    <svg viewBox="0 0 24 24" fill="#fff" style="width:16px;height:16px;margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Category
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading categories...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadCategories()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table>
+      <thead>
+        <tr><th width="80">ID</th><th>Category Name</th><th>Slug</th><th>Parent</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of categories" (click)="navigate('/categories', c.id)">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ c.id | slice:0:8 }}</td>
+          <td><div style="font-weight:600;">{{ c.name }}</div></td>
+          <td style="color:var(--muted);font-size:13px;"><code>{{ c.slug }}</code></td>
+          <td style="font-size:13px;color:var(--muted);">{{ c.parentName || 'None' }}</td>
+          <td>
+            <span class="sp" [ngClass]="c.isActive ? 'sp-active' : 'sp-inactive'">
+              {{ c.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/categories', c.id)">View</button>
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/categories/' + c.id + '/edit')">Edit</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

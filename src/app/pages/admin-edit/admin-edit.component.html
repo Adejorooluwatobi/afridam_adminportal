@@ -1,0 +1,58 @@
+<div class="view-hero" *ngIf="admin || loading">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Edit Admin Profile</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;">Update role and contact information for this administrator.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading admin details...
+</div>
+
+<div class="card" *ngIf="admin && !loading">
+  <form #editForm="ngForm" (ngSubmit)="updateAdmin()">
+    <div class="form-grid">
+      <div class="fg">
+        <label class="fl">First Name</label>
+        <input type="text" class="fi" name="firstName" [(ngModel)]="admin.firstName" required/>
+      </div>
+      <div class="fg">
+        <label class="fl">Last Name</label>
+        <input type="text" class="fi" name="lastName" [(ngModel)]="admin.lastName" required/>
+      </div>
+      <div class="fg">
+        <label class="fl">Username</label>
+        <input type="text" class="fi" name="username" [(ngModel)]="admin.username" required/>
+      </div>
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <input type="email" class="fi" name="email" [(ngModel)]="admin.email" required/>
+      </div>
+      <div class="fg">
+        <label class="fl">Phone Number</label>
+        <input type="text" class="fi" name="phoneNo" [(ngModel)]="admin.phoneNo"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Assigned Role</label>
+        <select class="fs" name="type" [(ngModel)]="admin.type">
+          <option [value]="admin.type">{{ admin.type }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-footer" style="margin-top:20px;">
+      <button type="button" class="btn-ol" (click)="goBack()" [disabled]="submitting">Cancel</button>
+      <button type="submit" class="btn-ac" [disabled]="!editForm.valid || submitting">
+        {{ submitting ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+  </form>
+</div>

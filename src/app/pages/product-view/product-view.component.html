@@ -1,0 +1,57 @@
+<div class="view-hero" *ngIf="product || loading || error">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">{{ product?.name || 'Loading...' }}</h2>
+        <span class="sp" [ngClass]="product.isActive ? 'sp-active' : 'sp-inactive'" *ngIf="product">
+          {{ product.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;" *ngIf="product">ID: {{ product.id }}</p>
+    </div>
+    <div class="view-acts" *ngIf="product">
+      <button class="btn-ol" (click)="toggleActiveStatus()">
+        {{ product.isActive ? 'Suspend' : 'Activate' }} Product
+      </button>
+      <button class="btn-ac" style="background:#ef4444;" (click)="deleteProduct()">Delete Product</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading product details...
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:red;" *ngIf="error">
+  {{ error }}
+  <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="ngOnInit()">Retry</button>
+</div>
+
+<div class="form-grid" *ngIf="product && !loading">
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Product Details
+    </div>
+    <div class="info-grid">
+      <div class="ii"><div class="il">Product Name</div><div class="iv">{{ product.name }}</div></div>
+      <div class="ii"><div class="il">Category</div><div class="iv">{{ product.primaryCategory?.name || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Price</div><div class="iv" style="color:var(--accent);font-weight:700;">{{ product.basePrice | currency:'NGN':'₦' }}</div></div>
+      <div class="ii"><div class="il">Stock Level</div><div class="iv">{{ product.stock || 0 }} units</div></div>
+      <div class="ii full"><div class="il">Description</div><div class="iv" style="line-height:1.5;">{{ product.descriptions || 'No description provided.' }}</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      System Info
+    </div>
+    <div class="ii full"><div class="il">Created At</div><div class="iv">{{ product.createdAt | date:'medium' }}</div></div>
+    <div class="ii full"><div class="il">Updated At</div><div class="iv">{{ product.updatedAt | date:'medium' }}</div></div>
+  </div>
+</div>

@@ -1,0 +1,129 @@
+<div class="view-hero">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="router.navigate(['/page/scans'])">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Scan Details: <span style="font-size:16px;color:var(--muted);font-weight:500;">{{ scan?.id }}</span></h2>
+        
+        <span *ngIf="!isEditing" [ngClass]="getStatusClass(scan?.status)">{{ scan?.status || 'UNKNOWN' }}</span>
+      </div>
+    </div>
+    <div class="view-acts" *ngIf="scan">
+      <button class="btn-ac" (click)="toggleEdit()" *ngIf="!isEditing"><i class="iconoir-edit me-1"></i> Edit</button>
+      <button class="btn-ac" (click)="saveChanges()" *ngIf="isEditing" [disabled]="busy">Save Changes</button>
+      <button class="btn-ol" style="color:var(--danger);border-color:var(--danger);" (click)="toggleEdit()" *ngIf="isEditing">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="busy && !scan">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading scan details...
+</div>
+
+<div style="display:grid;grid-template-columns: minmax(300px, 1fr) 2fr;gap:20px;" *ngIf="scan">
+  <!-- Left Side: Image -->
+  <div class="card" style="padding:10px;height:fit-content;" *ngIf="scan?.imageUrl">
+    <img [src]="scan.imageUrl" alt="Scan Image" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--border);"/>
+  </div>
+  <div class="card" *ngIf="!scan?.imageUrl" style="padding:40px;text-align:center;color:var(--muted);background:var(--surface2);">
+    No Image Available.
+  </div>
+
+  <!-- Right Side: Metadata and Content -->
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    
+    <!-- Table Wrapper -->
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="tbl-wrap">
+        <table>
+          <tbody>
+            <tr>
+              <th width="120">ID</th>
+              <td>{{ scan.id }}</td>
+            </tr>
+            <tr>
+              <th>User ID</th>
+              <td>{{ scan.userId }}</td>
+            </tr>
+            <tr>
+              <th>Status</th>
+              <td>
+                <span *ngIf="!isEditing" [ngClass]="getStatusClass(scan.status)">{{ scan.status | titlecase }}</span>
+                <select *ngIf="isEditing" [(ngModel)]="editScanData.status" class="srch-inp" style="width:150px;">
+                  <option value="success">Success</option>
+                  <option value="fail">Fail</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <th>Description</th>
+              <td>
+                <div *ngIf="!isEditing" style="white-space: pre-wrap; font-size:14px; line-height:1.6; padding:15px; background:var(--surface2); border:1px solid var(--border); border-radius:8px;">{{ scan.description || 'No description available.' }}</div>
+                <textarea *ngIf="isEditing" class="srch-inp" style="width:100%;min-height:200px;line-height:1.5;padding:15px;" [(ngModel)]="editScanData.description"></textarea>
+              </td>
+            </tr>
+            <tr>
+              <th>Created At</th>
+              <td>{{ scan.createdAt | date: "medium" }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Predictions Section -->
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:15px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);background:var(--surface2);">
+        <h6 style="margin:0;font-weight:700;font-size:15px;">Predictions</h6>
+        <button *ngIf="isEditing" class="btn-ol" style="padding:4px 10px;font-size:12px;" (click)="addPrediction()">+ Add Prediction</button>
+      </div>
+      
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Disease / Condition</th>
+              <th>Probability (0.0 - 1.0)</th>
+              <th *ngIf="isEditing" width="60"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- View Mode -->
+            <ng-container *ngIf="!isEditing">
+              <tr *ngFor="let key of getPredictionKeys(scan.predictions)">
+                <td><span style="font-weight:600;">{{ key }}</span></td>
+                <td><span>{{ scan.predictions[key] | percent: "1.0-2" }}</span></td>
+              </tr>
+              <tr *ngIf="getPredictionKeys(scan.predictions).length === 0">
+                <td colspan="2" style="text-align:center;color:var(--muted);padding:20px;">No predictions data mapped.</td>
+              </tr>
+            </ng-container>
+
+            <!-- Edit Mode -->
+            <ng-container *ngIf="isEditing">
+              <tr *ngFor="let pred of editPredictionsArray; let i = index">
+                <td>
+                  <input type="text" class="srch-inp" style="width:100%;padding:6px;font-size:13px;" [(ngModel)]="pred.key" placeholder="Condition Name"/>
+                </td>
+                <td>
+                  <input type="number" class="srch-inp" style="width:120px;padding:6px;font-size:13px;" [(ngModel)]="pred.value" step="0.001" min="0" max="1"/>
+                </td>
+                <td style="text-align:center;">
+                  <button class="btn-ol" style="padding:4px 8px;border:none;color:var(--danger);" (click)="removePrediction(i)" title="Remove">X</button>
+                </td>
+              </tr>
+              <tr *ngIf="editPredictionsArray.length === 0">
+                <td colspan="3" style="text-align:center;color:var(--muted);padding:20px;">No predictions data mapped.</td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>

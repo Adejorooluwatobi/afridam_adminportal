@@ -1,0 +1,50 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search plans..."/>
+  </div>
+  <button class="btn-ac" (click)="navigate('/price-plans/new')">
+    <svg viewBox="0 0 24 24" fill="#fff" style="width:16px;height:16px;margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add New Plan
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading plans...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadPlans()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table *ngIf="plans.length > 0; else noPlans">
+      <thead>
+        <tr><th>ID</th><th>Plan Name</th><th>Price</th><th>Duration</th><th>Paystack Code</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of plans" (click)="navigate('/price-plans', p.id)">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ p.id | slice:0:8 }}...</td>
+          <td><div style="font-weight:600;">{{ p.name }}</div></td>
+          <td style="color:var(--accent);font-weight:700;">{{ p.price | currency:'NGN' }}</td>
+          <td style="color:var(--muted);font-size:13px;">{{ p.durationDays }} Days</td>
+          <td style="color:var(--muted);font-weight:600;">{{ p.paystackPlanCode || 'N/A' }}</td>
+          <td><span class="sp" [ngClass]="p.isActive ? 'sp-active' : 'sp-inactive'">{{ p.isActive ? 'Active' : 'Inactive' }}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/price-plans', p.id)">View</button>
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/price-plans/' + p.id + '/edit')">Edit</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noPlans>
+      <div style="padding:40px;text-align:center;color:var(--muted);">
+        No pricing plans found.
+      </div>
+    </ng-template>
+  </div>
+</div>

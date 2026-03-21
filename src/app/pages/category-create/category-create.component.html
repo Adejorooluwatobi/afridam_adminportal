@@ -1,0 +1,46 @@
+<div class="view-hero">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Create New Category</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;">Add a new product category to the store.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <form #catForm="ngForm" (ngSubmit)="saveCategory()">
+    <div class="form-grid">
+      <div class="fg">
+        <label class="fl">Category Name</label>
+        <input type="text" class="fi" name="name" [(ngModel)]="categoryData.name" required placeholder="e.g. Laboratory Equipment"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Slug (URL Name)</label>
+        <input type="text" class="fi" name="slug" [(ngModel)]="categoryData.slug" required placeholder="e.g. lab-equipment"/>
+      </div>
+      <div class="fg full">
+        <label class="fl">Status</label>
+        <select class="fs" name="isActive" [(ngModel)]="categoryData.isActive">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label class="fl">Description</label>
+        <textarea class="fta" name="description" [(ngModel)]="categoryData.description" placeholder="Enter category description..."></textarea>
+      </div>
+    </div>
+
+    <div class="form-footer" style="margin-top:20px;">
+      <button type="button" class="btn-ol" (click)="goBack()" [disabled]="submitting">Cancel</button>
+      <button type="submit" class="btn-ac" [disabled]="!catForm.valid || submitting">
+        {{ submitting ? 'Creating...' : 'Create Category' }}
+      </button>
+    </div>
+  </form>
+</div>

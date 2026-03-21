@@ -1,0 +1,64 @@
+<div class="view-hero">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Create New Price Plan</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;">Set up a new subscription tier for your users.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <form #planForm="ngForm" (ngSubmit)="savePlan()">
+    <div class="form-grid">
+      <div class="fg">
+        <label class="fl">Plan Name</label>
+        <input type="text" class="fi" name="name" [(ngModel)]="planData.name" required placeholder="e.g. Premium Plan"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Price (₦)</label>
+        <input type="number" class="fi" name="price" [(ngModel)]="planData.price" required placeholder="0.00"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Duration (Days)</label>
+        <input type="number" class="fi" name="durationDays" [(ngModel)]="planData.durationDays" required/>
+      </div>
+      <div class="fg">
+        <label class="fl">Paystack Code</label>
+        <input type="text" class="fi" name="paystackPlanCode" [(ngModel)]="planData.paystackPlanCode" placeholder="PLN_..."/>
+      </div>
+      <div class="fg">
+        <label class="fl">Status</label>
+        <select class="fs" name="isActive" [(ngModel)]="planData.isActive">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+      
+      <div class="fg full">
+        <label class="fl">Plan Features (Description)</label>
+        <div style="display:flex; gap:10px; margin-bottom:10px;">
+          <input type="text" class="fi" name="featureInput" [(ngModel)]="featureInput" placeholder="Add a feature..." (keyup.enter)="addFeature()"/>
+          <button type="button" class="btn-ac" (click)="addFeature()">Add</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span *ngFor="let feat of planData.description; let i = index" style="background:var(--surface2); border:1px solid var(--border); padding:5px 12px; border-radius:20px; font-size:12.5px; display:flex; align-items:center; gap:8px;">
+            {{ feat }}
+            <svg (click)="removeFeature(i)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px; cursor:pointer;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-footer" style="margin-top:20px;">
+      <button type="button" class="btn-ol" (click)="goBack()" [disabled]="submitting">Cancel</button>
+      <button type="submit" class="btn-ac" [disabled]="!planForm.valid || submitting">
+        {{ submitting ? 'Creating...' : 'Create Plan' }}
+      </button>
+    </div>
+  </form>
+</div>

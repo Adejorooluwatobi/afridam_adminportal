@@ -1,0 +1,51 @@
+<div class="view-hero" *ngIf="transaction || loading || error">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Transaction Receipt</h2>
+        <span class="sp" [ngClass]="transaction.status === 'SUCCESS' || transaction.status === 'success' ? 'sp-active' : 'sp-pending'" *ngIf="transaction">
+          {{ transaction.status | titlecase }}
+        </span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;" *ngIf="transaction">
+        Ref: {{ transaction.reference }} · Processed on {{ transaction.createdAt | date:'medium' }}
+      </p>
+    </div>
+    <div class="view-acts" *ngIf="transaction">
+      <button class="btn-ol">Download Receipt</button>
+      <button class="btn-ac" style="background:#ef4444;">Refund Transaction</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading transaction details...
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:red;" *ngIf="error">
+  {{ error }}
+  <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="ngOnInit()">Retry</button>
+</div>
+
+<div class="card" style="max-width:600px; margin: 0 auto;" *ngIf="transaction && !loading">
+  <div class="sec-title">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Payment Information
+  </div>
+  
+  <div style="text-align:center; padding: 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 20px;">
+    <div style="font-size:14px; color:var(--muted); margin-bottom:5px;">Amount Paid</div>
+    <div style="font-family:'Syne', sans-serif; font-size:42px; font-weight:800; color:var(--text);">{{ transaction.amount | currency:'NGN':'₦' }}</div>
+  </div>
+
+  <div class="info-grid" style="grid-template-columns:1fr;">
+    <div class="ii"><div class="il">Customer Email</div><div class="iv">{{ transaction.customerEmail }}</div></div>
+    <div class="ii"><div class="il">Payment Reference</div><div class="iv">{{ transaction.reference }}</div></div>
+    <div class="ii"><div class="il">Payment Method</div><div class="iv">{{ transaction.method || 'N/A' }}</div></div>
+    <div class="ii"><div class="il">Description</div><div class="iv">{{ transaction.description || 'No description provided.' }}</div></div>
+  </div>
+</div>

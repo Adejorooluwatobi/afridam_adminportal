@@ -1,0 +1,62 @@
+<div class="view-hero" *ngIf="admin || loading || error">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">{{ (admin && admin.firstName) ? admin.firstName : '' }} {{ (admin && admin.lastName) ? admin.lastName : '' }}</h2>
+        <span class="sp" [ngClass]="admin.isActive ? 'sp-active' : 'sp-inactive'" *ngIf="admin">
+          {{ admin.isActive ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;" *ngIf="admin">
+        Role: <span class="role-tag">{{ admin.type }}</span> · ID: {{ admin.id }}
+      </p>
+    </div>
+    <div class="view-acts" *ngIf="admin">
+      <button class="btn-ol" (click)="toggleActiveStatus()">{{ admin.isActive ? 'Deactivate' : 'Activate' }}</button>
+      <button class="btn-ol" (click)="toggleSuspensionStatus()">{{ admin.isSuspended ? 'Unsuspend' : 'Suspend' }}</button>
+      <button class="btn-ol">Reset Password</button>
+      <button class="btn-ac">Edit Admin</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading admin details...
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:red;" *ngIf="error">
+  {{ error }}
+  <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="ngOnInit()">Retry</button>
+</div>
+
+<div class="form-grid" *ngIf="admin && !loading">
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Admin Information
+    </div>
+    <div class="info-grid" style="grid-template-columns:1fr;">
+      <div class="ii"><div class="il">Full Name</div><div class="iv">{{ admin.firstName }} {{ admin.lastName }}</div></div>
+      <div class="ii"><div class="il">Username</div><div class="iv">@{{ admin.username }}</div></div>
+      <div class="ii"><div class="il">Email Address</div><div class="iv">{{ admin.email }}</div></div>
+      <div class="ii"><div class="il">Phone Number</div><div class="iv">{{ admin.phoneNo }}</div></div>
+      <div class="ii"><div class="il">Last Login</div><div class="iv">{{ admin.lastLoginAt | date:'medium' }}</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      System Metadata
+    </div>
+    <div class="info-grid" style="grid-template-columns:1fr;">
+      <div class="ii"><div class="il">Is Suspended</div><div class="iv">{{ admin.isSuspended ? 'Yes' : 'No' }}</div></div>
+      <div class="ii"><div class="il">Created At</div><div class="iv">{{ admin.createdAt | date:'medium' }}</div></div>
+      <div class="ii"><div class="il">Updated At</div><div class="iv">{{ admin.updatedAt | date:'medium' }}</div></div>
+    </div>
+  </div>
+</div>

@@ -177,6 +177,7 @@
 .avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; color: #fff; }
 .prof-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; }
 .prof-chev { color: var(--muted); width: 13px; height: 13px; transition: transform .2s; }
+.prof-chev.rotated { transform: rotate(180deg); }
 .dd-menu { position: absolute; top: calc(100% + 8px); right: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; min-width: 175px; overflow: hidden; box-shadow: 0 20px 50px var(--shadow); opacity: 0; transform: translateY(-8px) scale(.97); pointer-events: none; transition: opacity .18s, transform .18s; z-index: 200; }
 .dd-menu.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: all; }
 .dd-hdr { padding: 12px 15px 10px; border-bottom: 1px solid var(--border); }

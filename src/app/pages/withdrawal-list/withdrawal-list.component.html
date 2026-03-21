@@ -1,0 +1,42 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search withdrawals..."/>
+  </div>
+  <button class="btn-ol">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Filter       
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading withdrawals...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadWithdrawals()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table>
+      <thead>
+        <tr><th>Request ID</th><th>Amount</th><th>Status</th><th>Requested At</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let w of withdrawals" (click)="navigate('/withdrawals', w.id)">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ w.id | slice:0:8 }}</td>
+          <td style="color:var(--text);font-weight:700;">{{ w.amount | currency:'NGN':'₦' }}</td>
+          <td><span class="sp" [ngClass]="statusMap[w.status]">{{ w.status | titlecase }}</span></td>
+          <td style="color:var(--muted);font-size:12.5px;">{{ w.requestedAt | date:'short' }}</td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/withdrawals', w.id)">Review</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
