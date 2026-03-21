@@ -21,19 +21,29 @@
     <div style="position:relative;">
       <button class="hdr-icon-btn" (click)="toggleDropdown('notif', $event); $event.stopPropagation()" title="Notifications">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        <div class="notif-dot"></div>
+        <div class="notif-dot" *ngIf="unreadCount > 0" style="display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px;font-weight:700;width:14px;height:14px;top:-4px;right:-4px;">{{ unreadCount > 9 ? '9+' : unreadCount }}</div>
       </button>
       <div class="notif-panel" [class.open]="isNotifOpen" (click)="$event.stopPropagation()">
-        <div class="np-header"><div class="np-title">Notifications</div><div class="np-mark">Clear all</div></div>
-        <div class="np-item">
-          <div class="np-icon np-yellow">🔔</div>
-          <div class="np-msg">New specialist joined!<strong>Dr. Sarah J.</strong> is now online.<div class="np-time">2 mins ago</div></div>
-          <div class="np-unread"></div>
+        <div class="np-header">
+          <div class="np-title">Notifications</div>
+          <div class="np-mark" (click)="markAllAsRead($event)" style="cursor:pointer;" *ngIf="unreadCount > 0">Mark all as read</div>
         </div>
-        <div class="np-item">
-          <div class="np-icon np-green">💰</div>
-          <div class="np-msg">New payout request from <strong>PharmaTech</strong>.<div class="np-time">1 hour ago</div></div>
-          <div class="np-unread"></div>
+        <div style="max-height:300px;overflow-y:auto;">
+          <div class="np-item" *ngFor="let notif of notifications.slice(0, 5)" (click)="markAsRead(notif.id, $event)" style="cursor:pointer;" [style.opacity]="notif.isRead ? '0.6' : '1'">
+            <div class="np-icon np-blue" style="font-size:16px;">🔔</div>
+            <div class="np-msg">
+              <strong>{{ notif.title }}</strong><br/>
+              <span style="font-size:12px;color:var(--text);">{{ notif.message }}</span>
+              <div class="np-time">{{ notif.createdAt | date:'short' }}</div>
+            </div>
+            <div class="np-unread" *ngIf="!notif.isRead"></div>
+          </div>
+          <div *ngIf="notifications.length === 0" style="padding:20px;text-align:center;color:var(--muted);font-size:13px;">
+            No new notifications.
+          </div>
+        </div>
+        <div (click)="openAllNotifsModal($event)" style="padding:12px;text-align:center;border-top:1px solid var(--border);cursor:pointer;font-size:12px;font-weight:600;color:var(--accent);background:var(--card-bg);">
+          View All Notifications
         </div>
       </div>
     </div>
@@ -69,3 +79,30 @@
     </button>
   </div>
 </header>
+
+<div class="modal-backdrop" *ngIf="isAllNotifsModalOpen" (click)="closeAllNotifsModal()">
+  <div class="modal-window" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2 style="margin:0;font-size:18px;color:var(--text);">All Notifications</h2>
+      <button class="btn-ol" style="padding:6px 14px;font-size:12px;border-radius:6px;" (click)="closeAllNotifsModal()">Close</button>
+    </div>
+    <div class="modal-body">
+      <div *ngFor="let notif of notifications" class="notif-row" [style.opacity]="notif.isRead ? '0.6' : '1'">
+        <div style="font-size:24px;">🔔</div>
+        <div style="flex:1;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <strong style="font-size:14.5px;color:var(--text);">{{ notif.title }}</strong>
+            <span style="font-size:12px;color:var(--muted);">{{ notif.createdAt | date:'longDate' }} at {{ notif.createdAt | date:'shortTime' }}</span>
+          </div>
+          <div style="font-size:13.5px;color:var(--text);line-height:1.5;">{{ notif.message }}</div>
+          <div style="margin-top:10px;" *ngIf="!notif.isRead">
+            <button class="btn" style="padding:4px 12px;font-size:12px;border-radius:4px;" (click)="markAsRead(notif.id, $event)">Mark as Read</button>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="notifications.length === 0" style="padding:40px;text-align:center;color:var(--muted);font-size:14px;">
+        You have no notifications.
+      </div>
+    </div>
+  </div>
+</div>
