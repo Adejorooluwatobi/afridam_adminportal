@@ -14,6 +14,11 @@ export class ProductListComponent implements OnInit {
   products: Product[] = [];
   loading = false;
   error = '';
+  
+  totalProducts = 0;
+  totalValue = 0;
+  lowStock = 0;
+  outOfStock = 0;
 
   statusMap: { [key: string]: string } = {
     'active': 'sp-active',
@@ -38,6 +43,7 @@ export class ProductListComponent implements OnInit {
       next: (data: any) => {
         this.zone.run(() => {
           this.products = data.resultData || data || [];
+          this.calculateStats();
           this.loading = false;
           this.cdr.markForCheck();
         });
@@ -51,6 +57,26 @@ export class ProductListComponent implements OnInit {
         });
       }
     });
+  }
+
+  calculateStats() {
+    this.totalProducts = this.products.length;
+    this.totalValue = 0;
+    this.lowStock = 0;
+    this.outOfStock = 0;
+
+    for (const p of this.products) {
+      const stock = p.stock || 0;
+      const price = p.basePrice || 0;
+      
+      this.totalValue += (stock * price);
+      
+      if (stock === 0) {
+        this.outOfStock++;
+      } else if (stock < 5) { // Assuming < 5 is low stock
+        this.lowStock++;
+      }
+    }
   }
 
   navigate(path: string, id?: string): void {

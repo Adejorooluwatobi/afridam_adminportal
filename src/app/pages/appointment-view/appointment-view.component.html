@@ -1,55 +1,133 @@
-<div class="view-hero" *ngIf="appointment || loading || error">
+<div class="view-hero">
   <div class="view-hdr">
     <div>
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
         <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
         </button>
-        <h2 style="font-size:20px;font-weight:700;" *ngIf="appointment">Appointment #{{ appointment.id | slice:0:8 }}</h2>
-        <span class="sp" [ngClass]="appointment.status === 'APPROVED' ? 'sp-active' : 'sp-pending'" *ngIf="appointment">{{ appointment.status | titlecase }}</span>
+        <h2 style="font-size:20px;font-weight:700;">Appointment Details</h2>
+        <span class="sp" [ngClass]="appointment?.status ? 'sp-' + appointment?.status?.toLowerCase() : 'sp-pending'">{{ appointment?.status | titlecase }}</span>
       </div>
-      <p style="color:var(--muted);font-size:14px;margin-left:42px;" *ngIf="appointment">Scheduled on {{ appointment.scheduledAt | date:'mediumDate' }}</p>
-    </div>
-    <div class="view-acts">
-      <button class="btn-ol">Reschedule</button>
-      <button class="btn-ac" style="background:#ef4444;">Cancel Appointment</button>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;">ID: {{ appointment?.id }}</p>
     </div>
   </div>
 </div>
 
-<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
-  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
-  Loading appointment details...
-</div>
-
-<div class="card" style="padding:40px;text-align:center;color:red;" *ngIf="error">
-  {{ error }}
-  <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="ngOnInit()">Retry</button>
-</div>
-
-<div class=" dash-grid" *ngIf="appointment && !loading">
-  <div class="card">
+<div class="form-grid">
+  <!-- Left Side: General Info -->
+  <div class="card" style="height:fit-content;">
     <div class="sec-title">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Patient & Specialist
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      General Info
     </div>
-    <div class="info-grid">
-      <div class="ii"><div class="il">User ID</div><div class="iv">{{ appointment.userId }}</div></div>
-      <div class="ii"><div class="il">Specialist ID</div><div class="iv">{{ appointment.specialistId || 'Not Assigned' }}</div></div>
-      <div class="ii"><div class="il">Specialty Required</div><div class="iv">{{ appointment.specialty || 'General' }}</div></div>
+    
+    <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:20px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:4px;">USER ID</div>
+        <div style="font-size:14.5px;font-weight:600;">{{ appointment?.userId }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:4px;">SPECIALTY</div>
+        <div style="display:inline-block;padding:4px 10px;background:var(--accent);color:var(--bg);border-radius:6px;font-weight:600;font-size:12px;">{{ appointment?.specialty }}</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:4px;">SCHEDULED AT</div>
+        <div style="font-size:14.5px;font-weight:600;">{{ appointment?.scheduledAt | date:'medium' }}</div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface2);padding:15px;border-radius:10px;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:0.5px;margin-bottom:6px;display:flex;align-items:center;gap:6px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        NOTES
+      </div>
+      <div style="font-size:13.5px;font-style:italic;color:var(--muted);line-height:1.5;">
+        {{ appointment?.notes || 'No notes provided by the user.' }}
+      </div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="sec-title">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      Schedule & Status
+  <!-- Right Side: Assign Specialists -->
+  <div class="card" *ngIf="appointment?.status?.toLowerCase() === 'pending'">
+    <div class="sec-title" style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+        Assign Specialists
+      </div>
+      <span style="background:var(--surface2);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">{{ selectedSpecialistIds.length }} Selected</span>
     </div>
-    <div class="info-grid">
-      <div class="ii"><div class="il">Date</div><div class="iv">{{ appointment.scheduledAt | date:'fullDate' }}</div></div>
-      <div class="ii"><div class="il">Status</div><div class="iv">{{ appointment.status }}</div></div>
-      <div class="ii"><div class="il">Price</div><div class="iv">{{ appointment.price | currency }}</div></div>
-      <div class="ii full"><div class="il">Patient Notes</div><div class="iv" style="line-height:1.5;">{{ appointment.notes || 'No notes provided.' }}</div></div>
+
+    <div class="srch-wrap" style="margin-bottom:15px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="srch-inp" type="text" placeholder="Search by name or email..." [(ngModel)]="searchTerm" (input)="filterSpecialists()"/>
     </div>
+
+    <!-- Filters -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px;padding-bottom:15px;border-bottom:1px solid var(--border);">
+      <button *ngFor="let type of specialtyTypes" class="btn-ol" [ngClass]="{'active': selectedSpecialty === type}" (click)="setSpecialtyFilter(type)" style="font-size:12px;padding:5px 10px;border-radius:20px;">
+        {{ type | titlecase | slice:0:18 }}{{type.length > 18 ? '...' : ''}}
+      </button>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;">
+      <div style="font-size:12px;color:var(--muted);font-weight:600;">Filtered Results: {{ filteredSpecialists.length }}</div>
+      <button class="btn-ol" style="border:none;color:var(--accent);font-weight:700;background:transparent;padding:0;" (click)="selectAllSpecialists()" *ngIf="filteredSpecialists.length > 0">
+        Select All matching
+      </button>
+    </div>
+
+    <!-- Specialist List Grid -->
+    <div style="max-height:350px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-right:5px;">
+      
+      <div *ngIf="filteredSpecialists.length === 0" style="text-align:center;padding:40px 10px;color:var(--muted);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:40px;height:40px;margin-bottom:10px;opacity:0.5;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+        <div style="font-weight:600;font-size:15px;">No specialists found</div>
+        <div style="font-size:13px;margin-top:4px;">Try adjusting your search criteria.</div>
+      </div>
+
+      <div *ngFor="let specialist of filteredSpecialists" 
+           class="specialist-card" 
+           [ngClass]="{'selected': isSpecialistSelected(specialist.id)}"
+           (click)="toggleSpecialist(specialist.id)">
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="avatar-circle">
+              {{ specialist.firstName.charAt(0) || 'S' }}{{ specialist.lastName.charAt(0) || '' }}
+            </div>
+            <div>
+              <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:2px;">
+                {{ specialist.specialistName || specialist.firstName + ' ' + specialist.lastName }}
+              </div>
+              <div style="font-size:12px;color:var(--muted);">{{ specialist.email }}</div>
+            </div>
+          </div>
+          <div class="check-circle" [ngClass]="{'active': isSpecialistSelected(specialist.id)}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+        </div>
+        <div style="margin-top:10px;" *ngIf="specialist.type">
+          <span style="background:var(--surface);color:var(--text);padding:3px 8px;border-radius:12px;font-size:11px;font-weight:600;border:1px solid var(--border);">
+            ★ {{ specialist.type }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);">
+      <button class="btn-ac" style="width:100%;padding:12px;font-size:14px;" [disabled]="selectedSpecialistIds.length === 0 || busy" (click)="assignSpecialists()">
+        <span *ngIf="!busy">⚡ Assign {{ selectedSpecialistIds.length }} Specialist(s)</span>
+        <span *ngIf="busy">Processing...</span>
+      </button>
+      <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px;">
+        All assigned specialists will be notified immediately. The first one to accept will be confirmed.
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="appointment?.status?.toLowerCase() !== 'pending'" style="text-align:center;padding:60px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:60px;height:60px;color:var(--accent);margin-bottom:20px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <h3 style="font-size:22px;font-weight:700;margin-bottom:10px;">Assignment Process Complete</h3>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">This appointment has already been processed and is no longer pending assignment.</p>
+    <button class="btn-ol" (click)="goBack()">← Return to Appointments</button>
   </div>
 </div>

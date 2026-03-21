@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AdminService } from '../../services/admin.service';
+import { ToastrService } from '../../services/toastr.service';
 import { Admin } from '../../models/admin.model';
 
 @Component({
@@ -19,6 +20,7 @@ export class AdminViewComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private adminService: AdminService,
+    private toastr: ToastrService,
     private cdr: ChangeDetectorRef,
     private zone: NgZone
   ) {}
@@ -58,5 +60,45 @@ export class AdminViewComponent implements OnInit {
 
   getInitials(name: string): string {
     return name?.split(' ').map(n => n[0]).join('').toUpperCase() || 'A';
+  }
+
+  toggleActiveStatus(): void {
+    if (!this.admin || !this.admin.id) return;
+    const newStatus = !this.admin.isActive;
+    this.adminService.updateActiveStatus(this.admin.id, newStatus).subscribe({
+      next: () => {
+        this.zone.run(() => {
+          if (this.admin) this.admin.isActive = newStatus;
+          this.toastr.success(`Account ${newStatus ? 'activated' : 'deactivated'} successfully`);
+          this.cdr.markForCheck();
+        });
+      },
+      error: (err: any) => {
+        this.zone.run(() => {
+          console.error(err);
+          this.toastr.error('Failed to update status');
+        });
+      }
+    });
+  }
+
+  toggleSuspensionStatus(): void {
+    if (!this.admin || !this.admin.id) return;
+    const newStatus = !this.admin.isSuspended;
+    this.adminService.updateSuspensionStatus(this.admin.id, newStatus).subscribe({
+      next: () => {
+        this.zone.run(() => {
+          if (this.admin) this.admin.isSuspended = newStatus;
+          this.toastr.success(`Account ${newStatus ? 'suspended' : 'unsuspended'} successfully`);
+          this.cdr.markForCheck();
+        });
+      },
+      error: (err: any) => {
+        this.zone.run(() => {
+          console.error(err);
+          this.toastr.error('Failed to update suspension status');
+        });
+      }
+    });
   }
 }

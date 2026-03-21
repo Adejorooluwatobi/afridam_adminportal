@@ -13,6 +13,6 @@ import { Repository } from './repository';
 })
 export class CategoryService extends Repository<CategoryModel> {
   constructor(httpClient: HttpClient) {
-    super(httpClient, 'categories');
+    super(httpClient, 'api/categories');
   }
 }

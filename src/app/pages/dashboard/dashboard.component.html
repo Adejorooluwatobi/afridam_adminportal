@@ -1,41 +1,153 @@
-<div class="stats-grid">
-  <div class="stat-card"><div class="stat-label">Total Users</div><div class="stat-value">4,821</div><div class="stat-change up">↑ 12.4% this month</div></div>
-  <div class="stat-card"><div class="stat-label">Active Records</div><div class="stat-value">1,394</div><div class="stat-change up">↑ 8.1% this month</div></div>
-  <div class="stat-card"><div class="stat-label">Pending Tasks</div><div class="stat-value">57</div><div class="stat-change down">↓ 3 from yesterday</div></div>
-  <div class="stat-card"><div class="stat-label">System Uptime</div><div class="stat-value">99.9%</div><div class="stat-change up">↑ Stable</div></div>
-</div>
-
-<div class="dash-grid">
-  <div class="chat-wrap">
-    <div class="chat-hdr">
-      <div class="chat-dot"></div>
-      <span class="chat-title">Team Chat</span>
-      <span style="margin-left:auto;font-size:12px;color:var(--muted);">3 online</span>
-    </div>
-    <div class="chat-msgs" id="chat-messages">
-      <div class="msg">
-        <div class="msg-av">S</div>
-        <div><div style="font-size:11px;color:var(--muted);margin-bottom:3px;">Sara K. · 09:14</div><div class="msg-bub">Hey team, the new batch of records is ready for review!</div></div>
+<div style="padding:24px;font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;">
+  
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
+    <div class="card" style="padding:24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="color:var(--muted);font-size:13px;font-weight:600;margin-bottom:8px;">Total Clients</div>
+        <div style="font-size:28px;font-weight:700;">{{ totalClients }}</div>
       </div>
-      <div class="msg me">
-        <div class="msg-av">A</div>
-        <div style="align-items:flex-end;display:flex;flex-direction:column;"><div style="font-size:11px;color:var(--muted);margin-bottom:3px;">You · 09:17</div><div class="msg-bub">On it! I'll review them before the standup.</div></div>
-      </div>
+      <div style="background:#fef3c7;width:32px;height:32px;border-radius:8px;"></div>
     </div>
-    <div class="chat-input-area">
-      <textarea class="chat-input" placeholder="Type a message…" rows="1"></textarea>
-      <button class="send-btn"><svg viewBox="0 0 24 24" fill="#fff"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg></button>
+    <div class="card" style="padding:24px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="color:var(--muted);font-size:13px;font-weight:600;margin-bottom:8px;">Total Active Clients</div>
+        <div style="font-size:28px;font-weight:700;">{{ activeClients }}</div>
+      </div>
+      <div style="background:#dcfce7;width:32px;height:32px;border-radius:8px;"></div>
     </div>
   </div>
 
-  <div class="recs-wrap">
-    <div class="recs-hdr"><span class="recs-title">Recent Records</span><span class="recs-badge">24 total</span></div>
-    <div class="recs-list">
-      <div class="rec-item">
-        <div class="rec-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-        <div class="rec-info"><div class="rec-name">Customer Contract #4821</div><div class="rec-meta">Updated 2h ago</div></div>
-        <span class="sp sp-active">Active</span>
+  <div class="card" style="padding:24px;margin-bottom:24px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:24px;">
+      <div>
+        <div style="font-weight:700;font-size:16px;color:var(--text);">Growth Overview</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">Tracking Orders, Clients, and Subscriptions</div>
+      </div>
+      <div style="display:flex;gap:4px;border:1px solid var(--border);border-radius:6px;padding:2px;">
+        <button style="border:none;background:none;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:4px;font-weight:600;color:var(--muted);">Daily</button>
+        <button style="border:none;background:none;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:4px;font-weight:600;color:var(--muted);">Weekly</button>
+        <button style="border:none;background:var(--accent);font-size:12px;cursor:pointer;padding:4px 12px;border-radius:4px;font-weight:600;color:#fff;">Monthly</button>
+        <button style="border:none;background:none;font-size:12px;cursor:pointer;padding:4px 8px;border-radius:4px;font-weight:600;color:var(--muted);">Yearly</button>
       </div>
     </div>
+    
+    <div style="display:flex;justify-content:center;gap:20px;margin-bottom:16px;font-size:12px;font-weight:600;color:var(--muted);">
+      <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:6px;border-radius:3px;background:var(--accent);"></div>Orders</div>
+      <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:6px;border-radius:3px;background:#22c55e;"></div>New Clients</div>
+      <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:6px;border-radius:3px;background:#3b82f6;"></div>Subscriptions</div>
+    </div>
+    
+    <div style="position:relative;height:300px;width:100%;">
+      <svg style="width:100%;height:100%;overflow:visible;">
+        <defs>
+          <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(34, 197, 94, 0.2)" />
+            <stop offset="100%" stop-color="rgba(34, 197, 94, 0)" />
+          </linearGradient>
+        </defs>
+        
+        <g stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4">
+          <line x1="0" y1="0" x2="100%" y2="0"/>
+          <line x1="0" y1="20%" x2="100%" y2="20%"/>
+          <line x1="0" y1="40%" x2="100%" y2="40%"/>
+          <line x1="0" y1="60%" x2="100%" y2="60%"/>
+          <line x1="0" y1="80%" x2="100%" y2="80%"/>
+          <line x1="0" y1="100%" x2="100%" y2="100%"/>
+        </g>
+        
+        <text fill="var(--muted)" font-size="10" font-family="monospace" x="-20" y="5">100</text>
+        <text fill="var(--muted)" font-size="10" font-family="monospace" x="-20" y="20%">80</text>
+        <text fill="var(--muted)" font-size="10" font-family="monospace" x="-20" y="40%">60</text>
+        <text fill="var(--muted)" font-size="10" font-family="monospace" x="-20" y="60%">40</text>
+        <text fill="var(--muted)" font-size="10" font-family="monospace" x="-20" y="80%">20</text>
+        <text fill="var(--muted)" font-size="10" font-family="monospace" x="-20" y="100%">0</text>
+
+        <text fill="var(--muted)" font-size="11" x="0" y="105%">Oct</text>
+        <text fill="var(--muted)" font-size="11" x="33%" y="105%">Nov</text>
+        <text fill="var(--muted)" font-size="11" x="66%" y="105%">Dec</text>
+        <text fill="var(--muted)" font-size="11" x="100%" y="105%">Jan</text>
+
+        <path d="M 0 300 Q 200 300 400 295 T 800 290 T 1200 300" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <path d="M 0 300 Q 150 300 300 300 T 600 300 T 900 60 T 1200 220 L 1200 300 L 0 300" fill="url(#gGreen)"/>
+        <path d="M 0 300 Q 150 300 300 300 T 600 300 T 900 60 T 1200 220" fill="none" stroke="#22c55e" stroke-width="2"/>
+        <path d="M 0 300 Q 200 300 400 300 T 800 295 T 1200 295" fill="none" stroke="#3b82f6" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+    
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;font-size:15px;">Recent Clients</div>
+        <button class="btn-ol" style="padding:4px 10px;font-size:12px;" (click)="router.navigate(['/page/clients/list'])">View All</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border);">
+            <th style="padding:12px 20px;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;">Client</th>
+            <th style="padding:12px 20px;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;text-align:right;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of recentClients" style="border-bottom:1px solid var(--border);">
+            <td style="padding:16px 20px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;border-radius:50%;background:#fde68a;display:flex;align-items:center;justify-content:center;font-weight:600;color:#92400e;">
+                  {{ getInitials(c.firstName, c.lastName) }}
+                </div>
+                <div>
+                  <div style="font-weight:600;font-size:13.5px;">{{ c.firstName }} {{ c.lastName }}</div>
+                  <div style="font-size:12px;color:var(--accent);">{{ c.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td style="padding:16px 20px;text-align:right;">
+              <span class="sp" [ngClass]="c.isActive ? 'sp-active' : 'sp-inactive'" style="padding:4px 10px;font-size:11px;">
+                {{ c.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+          </tr>
+          <tr *ngIf="recentClients.length === 0">
+            <td colspan="2" style="padding:30px;text-align:center;color:var(--muted);font-size:13px;">No recent clients found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
+        <div style="font-weight:700;font-size:15px;">Top Products</div>
+        <button class="btn-ol" style="padding:4px 10px;font-size:12px;" (click)="router.navigate(['/page/products/list'])">Manage</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse;text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border);">
+            <th style="padding:12px 20px;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;">Product</th>
+            <th style="padding:12px 20px;font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;text-align:right;">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of topProducts" style="border-bottom:1px solid var(--border);">
+            <td style="padding:16px 20px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div style="width:36px;height:36px;border-radius:8px;background:#dcfce7;"></div>
+                <div>
+                  <div style="font-weight:600;font-size:13.5px;">{{ p.name }}</div>
+                  <div style="font-size:12px;color:var(--muted);">{{ p.primaryCategory?.name || 'N/A' }}</div>
+                </div>
+              </div>
+            </td>
+            <td style="padding:16px 20px;text-align:right;font-weight:700;color:var(--accent);font-size:13.5px;">
+              {{ p.basePrice | currency:'NGN':'₦' }}
+            </td>
+          </tr>
+          <tr *ngIf="topProducts.length === 0">
+            <td colspan="2" style="padding:30px;text-align:center;color:var(--muted);font-size:13px;">No top products found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
   </div>
 </div>

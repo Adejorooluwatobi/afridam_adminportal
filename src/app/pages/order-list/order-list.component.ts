@@ -14,6 +14,11 @@ export class OrderListComponent implements OnInit {
   orders: Order[] = [];
   loading = false;
   error = '';
+  
+  totalOrders = 0;
+  totalRevenue = 0;
+  pendingOrders = 0;
+  deliveredOrders = 0;
 
   statusMap: { [key: string]: string } = {
     'DELIVERED': 'sp-active',
@@ -41,6 +46,7 @@ export class OrderListComponent implements OnInit {
       next: (data: any) => {
         this.zone.run(() => {
           this.orders = data.resultData || data || [];
+          this.calculateStats();
           this.loading = false;
           this.cdr.markForCheck();
         });
@@ -54,6 +60,26 @@ export class OrderListComponent implements OnInit {
         });
       }
     });
+  }
+
+  calculateStats() {
+    this.totalOrders = this.orders.length;
+    this.totalRevenue = 0;
+    this.pendingOrders = 0;
+    this.deliveredOrders = 0;
+
+    for (const o of this.orders) {
+      if (o.totalAmount) {
+        this.totalRevenue += o.totalAmount;
+      }
+      
+      const st = (o.status || '').toUpperCase();
+      if (st === 'PENDING') {
+        this.pendingOrders++;
+      } else if (st === 'DELIVERED') {
+        this.deliveredOrders++;
+      }
+    }
   }
 
   navigate(path: string, id?: string): void {

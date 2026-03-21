@@ -28,6 +28,10 @@
         <input type="number" class="fi" name="durationDays" [(ngModel)]="planData.durationDays" required/>
       </div>
       <div class="fg">
+        <label class="fl">Paystack Code</label>
+        <input type="text" class="fi" name="paystackPlanCode" [(ngModel)]="planData.paystackPlanCode" placeholder="PLN_..."/>
+      </div>
+      <div class="fg">
         <label class="fl">Status</label>
         <select class="fs" name="isActive" [(ngModel)]="planData.isActive">
           <option [ngValue]="true">Active</option>

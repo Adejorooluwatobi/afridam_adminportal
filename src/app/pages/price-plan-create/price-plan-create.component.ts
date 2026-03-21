@@ -18,7 +18,8 @@ export class PricePlanCreateComponent {
     price: 0,
     durationDays: 30,
     isActive: true,
-    type: 'basic'
+    type: 'basic',
+    paystackPlanCode: ''
   };
   
   featureInput = '';

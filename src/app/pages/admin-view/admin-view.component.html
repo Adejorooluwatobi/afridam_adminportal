@@ -15,6 +15,8 @@
       </p>
     </div>
     <div class="view-acts" *ngIf="admin">
+      <button class="btn-ol" (click)="toggleActiveStatus()">{{ admin.isActive ? 'Deactivate' : 'Activate' }}</button>
+      <button class="btn-ol" (click)="toggleSuspensionStatus()">{{ admin.isSuspended ? 'Unsuspend' : 'Suspend' }}</button>
       <button class="btn-ol">Reset Password</button>
       <button class="btn-ac">Edit Admin</button>
     </div>

@@ -37,6 +37,7 @@
         <div class="ii"><div class="il">Plan Name</div><div class="iv">{{ plan.name }}</div></div>
         <div class="ii"><div class="il">Pricing</div><div class="iv" style="color:var(--accent);font-weight:700;">{{ plan.price | currency:'NGN' }}</div></div>
         <div class="ii"><div class="il">Duration</div><div class="iv">{{ plan.durationDays }} Days</div></div>
+        <div class="ii"><div class="il">Paystack Code</div><div class="iv" style="font-family:monospace;font-weight:600;">{{ plan.paystackPlanCode || 'N/A' }}</div></div>
         <div class="ii full"><div class="il">Type</div><div class="iv">{{ plan.type }}</div></div>
       </div>
     </div>

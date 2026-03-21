@@ -106,13 +106,13 @@
   </div>
 
   <div class="sb-footer">
-    <div class="sb-user">
-      <div class="avatar" style="width:32px;height:32px;min-width:32px;border-radius:9px;font-size:13px;">A</div>
+    <div class="sb-user" *ngIf="authService.currentUser | async as user">
+      <div class="avatar" style="width:32px;height:32px;min-width:32px;border-radius:9px;font-size:13px;">{{ user.name?.[0] || 'A' }}</div>
       <div class="sb-user-info">
-        <div style="font-size:13px;font-weight:600;color:var(--text);">Alex Morgan</div>
-        <div style="font-size:11px;color:var(--muted);">Super Admin</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" [title]="user.name">{{ user.name }}</div>
+        <div style="font-size:11px;color:var(--muted);text-transform:capitalize;">{{ user.type }}</div>
       </div>
-      <div class="online-dot"></div>
+      <div class="online-dot" title="Online"></div>
     </div>
   </div>
 </nav>

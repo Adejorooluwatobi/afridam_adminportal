@@ -22,7 +22,7 @@
   <div class="tbl-wrap" *ngIf="!loading && !error">
     <table *ngIf="plans.length > 0; else noPlans">
       <thead>
-        <tr><th>ID</th><th>Plan Name</th><th>Price</th><th>Duration</th><th>Status</th><th>Actions</th></tr>
+        <tr><th>ID</th><th>Plan Name</th><th>Price</th><th>Duration</th><th>Paystack Code</th><th>Status</th><th>Actions</th></tr>
       </thead>
       <tbody>
         <tr *ngFor="let p of plans" (click)="navigate('/price-plans', p.id)">
@@ -30,6 +30,7 @@
           <td><div style="font-weight:600;">{{ p.name }}</div></td>
           <td style="color:var(--accent);font-weight:700;">{{ p.price | currency:'NGN' }}</td>
           <td style="color:var(--muted);font-size:13px;">{{ p.durationDays }} Days</td>
+          <td style="color:var(--muted);font-weight:600;">{{ p.paystackPlanCode || 'N/A' }}</td>
           <td><span class="sp" [ngClass]="p.isActive ? 'sp-active' : 'sp-inactive'">{{ p.isActive ? 'Active' : 'Inactive' }}</span></td>
           <td>
             <div style="display:flex;gap:5px;">

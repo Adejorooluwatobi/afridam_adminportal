@@ -1,28 +1,27 @@
 import { Component, OnInit, ChangeDetectorRef, NgZone } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { AppointmentService } from '../../services/appointment.service';
 import { appointmentModel } from '../../models/appointment';
 
 @Component({
   selector: 'app-appointment-list',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './appointment-list.component.html'
+  imports: [CommonModule, FormsModule],
+  templateUrl: './appointment-list.component.html',
+  styleUrl: './appointment-list.component.css'
 })
 export class AppointmentListComponent implements OnInit {
   appointments: appointmentModel[] = [];
+  filteredAppointments: appointmentModel[] = [];
+  searchTerm: string = '';
+  selectedStatus: string = 'all';
   loading = false;
   error = '';
 
-  statusMap: { [key: string]: string } = {
-    'confirmed': 'sp-active',
-    'cancelled': 'sp-inactive',
-    'pending': 'sp-pending'
-  };
-
   constructor(
-    private router: Router,
+    public router: Router,
     private appointmentService: AppointmentService,
     private cdr: ChangeDetectorRef,
     private zone: NgZone
@@ -39,6 +38,7 @@ export class AppointmentListComponent implements OnInit {
       next: (data: any) => {
         this.zone.run(() => {
           this.appointments = data.resultData || data || [];
+          this.filterAppointments();
           this.loading = false;
           this.cdr.markForCheck();
         });
@@ -54,20 +54,34 @@ export class AppointmentListComponent implements OnInit {
     });
   }
 
-  getInitials(firstName: string, lastName: string): string {
-    return ((firstName?.[0] || '') + (lastName?.[0] || '')).toUpperCase() || 'U';
+  getPendingAppointmentsCount(): number {
+    return this.filteredAppointments.filter(app => app.status?.toLowerCase() === 'pending').length;
   }
+  
+  filterAppointments(): void {
+    let tempAppointments = this.appointments;
 
-  navigate(path: string, id?: string): void {
-    const fullPath = path.startsWith('/page') ? path : `/page${path}`;
-    if (id) {
-      this.router.navigate([fullPath, id]);
-    } else {
-      this.router.navigate([fullPath]);
+    // Filter by search term
+    if (this.searchTerm) {
+      tempAppointments = tempAppointments.filter(app =>
+        app.id.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        app.userId.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        app.specialty?.toLowerCase().includes(this.searchTerm.toLowerCase()) ||
+        app.status.toLowerCase().includes(this.searchTerm.toLowerCase())
+      );
     }
-  }
 
-  stopPropagation(event: Event): void {
-    event.stopPropagation();
+    // Filter by status
+    if (this.selectedStatus !== 'all') {
+      tempAppointments = tempAppointments.filter(app => app.status.toLowerCase() === this.selectedStatus.toLowerCase());
+    }
+
+    this.filteredAppointments = tempAppointments;
+  }
+  
+  assignSpecialist(appointmentId: string): void {
+    if (appointmentId) {
+      this.router.navigate(['/page/appointments', appointmentId]);
+    }
   }
 }

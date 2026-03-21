@@ -14,6 +14,10 @@ export class SpecialistListComponent implements OnInit {
   specialists: specialistModel[] = [];
   loading = false;
   error = '';
+  
+  totalSpecialists = 0;
+  activeSpecialists = 0;
+  inactiveSpecialists = 0;
 
   statusMap: { [key: string]: string } = {
     'approved': 'sp-active',
@@ -39,6 +43,7 @@ export class SpecialistListComponent implements OnInit {
       next: (data: any) => {
         this.zone.run(() => {
           this.specialists = data.resultData || data || [];
+          this.calculateStats();
           this.loading = false;
           this.cdr.markForCheck();
         });
@@ -52,6 +57,12 @@ export class SpecialistListComponent implements OnInit {
         });
       }
     });
+  }
+
+  calculateStats() {
+    this.totalSpecialists = this.specialists.length;
+    this.activeSpecialists = this.specialists.filter(s => s.isActive && !s.isSuspended).length;
+    this.inactiveSpecialists = this.specialists.filter(s => !s.isActive || s.isSuspended).length;
   }
 
   getInitials(firstName: string, lastName: string): string {

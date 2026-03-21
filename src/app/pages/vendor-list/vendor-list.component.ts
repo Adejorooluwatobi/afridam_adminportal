@@ -14,6 +14,10 @@ export class VendorListComponent implements OnInit {
   vendors: Vendors[] = [];
   loading = false;
   error = '';
+  
+  totalVendors = 0;
+  activeVendors = 0;
+  inactiveVendors = 0;
 
   statusMap: { [key: string]: string } = {
     'approved': 'sp-active',
@@ -39,6 +43,7 @@ export class VendorListComponent implements OnInit {
       next: (data: any) => {
         this.zone.run(() => {
           this.vendors = data.resultData || data || [];
+          this.calculateStats();
           this.loading = false;
           this.cdr.markForCheck();
         });
@@ -52,6 +57,12 @@ export class VendorListComponent implements OnInit {
         });
       }
     });
+  }
+
+  calculateStats() {
+    this.totalVendors = this.vendors.length;
+    this.activeVendors = this.vendors.filter(v => v.isActive && !v.isSuspended).length;
+    this.inactiveVendors = this.vendors.filter(v => !v.isActive || v.isSuspended).length;
   }
 
   getInitials(name: string): string {

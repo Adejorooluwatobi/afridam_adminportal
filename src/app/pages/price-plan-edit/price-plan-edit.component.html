@@ -39,6 +39,10 @@
         <label class="fl">Duration (Days)</label>
         <input type="number" class="fi" name="durationDays" [(ngModel)]="plan.durationDays" required/>
       </div>
+      <div class="fg">
+        <label class="fl">Paystack Code</label>
+        <input type="text" class="fi" name="paystackPlanCode" [(ngModel)]="plan.paystackPlanCode" placeholder="PLN_..."/>
+      </div>
       
       <div class="fg full">
         <label class="fl">Description (One per line)</label>

@@ -15,6 +15,10 @@ export class AdminListComponent implements OnInit {
   loading = false;
   error = '';
 
+  totalAdmins = 0;
+  activeAdmins = 0;
+  inactiveAdmins = 0;
+
   constructor(
     private router: Router,
     private adminService: AdminService,
@@ -33,6 +37,7 @@ export class AdminListComponent implements OnInit {
       next: (data: any) => {
         this.zone.run(() => {
           this.admins = data.resultData || data || [];
+          this.calculateStats();
           this.loading = false;
           this.cdr.markForCheck();
         });
@@ -46,6 +51,13 @@ export class AdminListComponent implements OnInit {
         });
       }
     });
+  }
+
+  calculateStats() {
+    this.totalAdmins = this.admins.length;
+    // Admins only seem to have isActive and no isSuspended based on recent edits to Admin component, but let's check safety.
+    this.activeAdmins = this.admins.filter(a => a.isActive).length;
+    this.inactiveAdmins = this.admins.filter(a => !a.isActive).length;
   }
 
   getInitials(name: string): string {

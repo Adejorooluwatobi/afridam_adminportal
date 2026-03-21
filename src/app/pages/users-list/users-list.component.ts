@@ -18,6 +18,10 @@ export class UsersListComponent implements OnInit {
   selectedStatus: string = 'all';
   loading = false;
   error = '';
+  
+  totalClients = 0;
+  activeClients = 0;
+  inactiveClients = 0;
 
   constructor(
     private router: Router,
@@ -47,6 +51,7 @@ export class UsersListComponent implements OnInit {
           } else {
             this.users = [];
           }
+          this.calculateStats();
           this.applyFilters();
           this.loading = false;
           this.cdr.markForCheck();
@@ -62,6 +67,12 @@ export class UsersListComponent implements OnInit {
         });
       }
     });
+  }
+
+  calculateStats() {
+    this.totalClients = this.users.length;
+    this.activeClients = this.users.filter(u => u.isActive && !u.isSuspended).length;
+    this.inactiveClients = this.users.filter(u => !u.isActive || u.isSuspended).length;
   }
 
   applyFilters(): void {
