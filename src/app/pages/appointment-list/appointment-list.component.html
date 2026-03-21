@@ -1,0 +1,52 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search appointments..."/>
+  </div>
+  <button class="btn-ol">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Filter       
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading appointments...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadAppointments()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>User ID</th><th>Specialty</th><th>Scheduled At</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of appointments" (click)="navigate('/appointments', a.id)">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ a.id | slice:0:8 }}</td>
+          <td style="color:var(--muted);font-size:13px;">{{ a.userId | slice:0:8 }}...</td>
+          <td style="color:var(--muted);font-size:13px;">{{ a.specialty || 'N/A' }}</td>
+          <td style="color:var(--muted);font-size:13px;">{{ a.scheduledAt | date:'short' }}</td>
+          <td><span class="sp" [ngClass]="a.status ? statusMap[a.status.toLowerCase()] : 'sp-pending'">{{ (a.status || 'Pending') | titlecase }}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/appointments', a.id)">View</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:13px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:9px;">
+  <span>Showing 1–{{ appointments.length }} of {{ appointments.length }} appointments</span>
+  <div style="display:flex;gap:6px;">
+    <button class="btn-ol" style="padding:6px 11px;font-size:12px;">← Prev</button>
+    <button class="btn-ol" style="padding:6px 11px;font-size:12px;border-color:var(--accent);color:var(--accent);">1</button>
+    <button class="btn-ol" style="padding:6px 11px;font-size:12px;">Next →</button>
+  </div>
+</div>

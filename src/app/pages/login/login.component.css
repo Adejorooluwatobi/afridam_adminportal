@@ -1,16 +1,17 @@
-#page-signin {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: var(--bg);
+/* Styles are handled by assets/css/layout.css */
+.spinner-border {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: text-bottom;
+  border: .2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border .75s linear infinite;
 }
-.signin-card {
-  width: 100%;
-  max-width: 400px;
-  padding: 40px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+@keyframes spinner-border {
+  to { transform: rotate(360deg); }
 }
+
+.me-2 { margin-right: 0.5rem; }

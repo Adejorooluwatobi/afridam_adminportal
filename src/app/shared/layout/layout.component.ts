@@ -1,14 +1,17 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { HeaderComponent } from '../header/header.component';
-import { CommonModule } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { filter } from 'rxjs/operators';
+import { ToastContainerComponent } from '../toast-container/toast-container.component';
+
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, SidebarComponent, HeaderComponent, CommonModule],
+  imports: [RouterOutlet, SidebarComponent, HeaderComponent, CommonModule, ToastContainerComponent],
+
   templateUrl: './layout.component.html',
   styleUrl: './layout.component.css'
 })
@@ -18,28 +21,49 @@ export class LayoutComponent implements OnInit {
   currentPageTitle = 'Dashboard';
 
   private titles: { [key: string]: string } = {
-    '/dashboard': 'Dashboard',
-    '/records': 'Records List',
-    '/user-profile': 'User Profile',
-    '/view-record': 'View Record',
-    '/edit-record': 'Edit Record',
-    '/new-record': 'New Record Form',
-    '/settings': 'Settings',
+    '/page/dashboard': 'Dashboard',
+    '/page/users': 'User Management',
+    '/page/appointments': 'Appointments',
+    '/page/specialists': 'Specialists',
+    '/page/scans': 'Medical Scans',
+    '/page/price-plans': 'Price Plans',
+    '/page/subscriptions': 'Subscriptions',
+    '/page/products': 'Products',
+    '/page/orders': 'Orders',
+    '/page/categories': 'Categories',
+    '/page/vendors': 'Vendors',
+    '/page/transactions': 'Transactions',
+    '/page/organisation-wallet': 'Org Wallet',
+    '/page/withdrawals': 'Withdrawals',
+    '/page/admins': 'Admin Management',
+    '/page/webhooks': 'Webhooks',
+    '/page/settings': 'System Settings',
+    '/page/records': 'System Records',
   };
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit() {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: any) => {
-      this.currentPageTitle = this.titles[event.urlAfterRedirects] || 'Dashboard';
-      if (this.isMob()) this.closeMob();
+      // Find the best matching title
+      const path = event.urlAfterRedirects;
+      const key = Object.keys(this.titles).find(k => path.startsWith(k));
+      this.currentPageTitle = key ? this.titles[key] : 'Dashboard';
+      
+      if (isPlatformBrowser(this.platformId) && this.isMob()) this.closeMob();
     });
   }
 
   isMob() {
-    return window.innerWidth <= 900;
+    if (isPlatformBrowser(this.platformId)) {
+      return window.innerWidth <= 900;
+    }
+    return false;
   }
 
   handleSbBtn() {
@@ -60,7 +84,7 @@ export class LayoutComponent implements OnInit {
 
   @HostListener('window:resize', [''])
   onResize(event: any) {
-    if (!this.isMob()) {
+    if (isPlatformBrowser(this.platformId) && !this.isMob()) {
       this.isMobOpen = false;
     }
   }

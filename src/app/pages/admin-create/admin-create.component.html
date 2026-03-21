@@ -1,0 +1,57 @@
+<div class="view-hero">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Create New Admin</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;">Assign a new team member to help manage the portal.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <form #adminForm="ngForm" (ngSubmit)="saveAdmin()">
+    <div class="form-grid">
+      <div class="fg">
+        <label class="fl">First Name</label>
+        <input type="text" class="fi" name="firstName" [(ngModel)]="adminData.firstName" required placeholder="e.g. Robert"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Last Name</label>
+        <input type="text" class="fi" name="lastName" [(ngModel)]="adminData.lastName" required placeholder="e.g. Smith"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Username</label>
+        <input type="text" class="fi" name="username" [(ngModel)]="adminData.username" required placeholder="e.g. rsmith"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <input type="email" class="fi" name="email" [(ngModel)]="adminData.email" required placeholder="r.smith@afridam.com"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Phone Number</label>
+        <input type="text" class="fi" name="phoneNo" [(ngModel)]="adminData.phoneNo" placeholder="e.g. +1 234 567 890"/>
+      </div>
+      <div class="fg">
+        <label class="fl">Assigned Role</label>
+        <select class="fs" name="type" [(ngModel)]="adminData.type">
+          <option *ngFor="let type of adminTypes" [value]="type">{{ type }}</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Temporary Password</label>
+        <input type="password" class="fi" name="password" [(ngModel)]="adminData.password" required placeholder="••••••••"/>
+      </div>
+    </div>
+
+    <div class="form-footer" style="margin-top:20px;">
+      <button type="button" class="btn-ol" (click)="goBack()" [disabled]="submitting">Cancel</button>
+      <button type="submit" class="btn-ac" [disabled]="!adminForm.valid || submitting">
+        {{ submitting ? 'Creating Account...' : 'Create Admin Account' }}
+      </button>
+    </div>
+  </form>
+</div>

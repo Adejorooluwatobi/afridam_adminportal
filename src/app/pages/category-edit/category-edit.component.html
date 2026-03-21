@@ -1,0 +1,51 @@
+<div class="view-hero" *ngIf="category || loading">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Edit Category</h2>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;">Update category details and availability.</p>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading category details...
+</div>
+
+<div class="card" *ngIf="category && !loading">
+  <form #editForm="ngForm" (ngSubmit)="updateCategory()">
+    <div class="form-grid">
+      <div class="fg">
+        <label class="fl">Category Name</label>
+        <input type="text" class="fi" name="name" [(ngModel)]="category.name" required/>
+      </div>
+      <div class="fg">
+        <label class="fl">Slug</label>
+        <input type="text" class="fi" name="slug" [(ngModel)]="category.slug" required/>
+      </div>
+      <div class="fg full">
+        <label class="fl">Status</label>
+        <select class="fs" name="isActive" [(ngModel)]="category.isActive">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label class="fl">Description</label>
+        <textarea class="fta" name="description" [(ngModel)]="category.description"></textarea>
+      </div>
+    </div>
+
+    <div class="form-footer" style="margin-top:20px;">
+      <button type="button" class="btn-ol" (click)="goBack()" [disabled]="submitting">Cancel</button>
+      <button type="submit" class="btn-ac" [disabled]="!editForm.valid || submitting">
+        {{ submitting ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+  </form>
+</div>

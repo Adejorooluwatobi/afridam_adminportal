@@ -1,14 +1,240 @@
-<div class="card">
-  <div style="display:flex;align-items:center;gap:20px;margin-bottom:30px;">
-    <div class="avatar" style="width:80px;height:80px;font-size:32px;">A</div>
-    <div>
-      <h2 style="font-size:21px;margin-bottom:4px;">Alex Morgan</h2>
-      <p style="color:var(--muted);font-size:14px;">Super Administrator</p>
+<div class="view-hero">
+  <div class="view-hdr">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      </button>
+      <h2 style="font-size:20px;font-weight:700;">User Profile</h2>
+    </div>
+    <div class="hdr-right" style="gap:8px;">
+      <button class="btn-ol" (click)="toggleActiveStatus()">
+        {{ user?.isActive ? 'Disable' : 'Enable' }}
+      </button>
+      <button class="btn-ol" [style.color]="user?.isSuspended ? 'var(--accent)' : 'red'" (click)="toggleSuspensionStatus()">
+        {{ user?.isSuspended ? 'Unsuspend' : 'Suspend' }}
+      </button>
+      <button class="btn-ol" style="color:red;" (click)="deleteUser()">
+        Delete User
+      </button>
     </div>
   </div>
-  <div style="max-width:500px;">
-    <div class="input-group"><label>Full Name</label><input type="text" value="Alex Morgan"/></div>
-    <div class="input-group"><label>Email Address</label><input type="email" value="admin@Afridam.com"/></div>
-    <button class="btn-ac">Update Profile</button>
+</div>
+
+<div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading user profile...
+</div>
+
+<div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+  {{ error }}
+  <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="goBack()">Go Back</button>
+</div>
+
+<div *ngIf="user && !loading" class="form-grid">
+  <!-- Basic Info -->
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:20px;margin-bottom:30px;">
+      <div class="avatar" style="width:80px;height:80px;font-size:32px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:800;">
+        {{ getInitials(user.firstName, user.lastName) }}
+      </div>
+      <div>
+        <h2 style="font-size:21px;margin-bottom:4px;font-weight:700;">{{ user.firstName }} {{ user.lastName }}</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:6px;">User ID: {{ user.id }}</p>
+        <div style="display:flex;gap:6px;">
+          <span class="sp" [ngClass]="user.isActive ? 'sp-active' : 'sp-inactive'">
+            {{ user.isActive ? 'Active' : 'Inactive' }}
+          </span>
+          <span *ngIf="user.isSuspended" class="sp sp-inactive" style="background:rgba(239,68,68,.1);color:#ef4444;border-color:rgba(239,68,68,.2);">
+            Suspended
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Personal Information
+    </div>
+    <div class="info-grid">
+      <div class="ii"><div class="il">First Name</div><div class="iv">{{ user.firstName || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Last Name</div><div class="iv">{{ user.lastName || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Email</div><div class="iv">{{ user.email || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Phone</div><div class="iv">{{ user.phoneNo || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Gender</div><div class="iv">{{ user.sex || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Joined Date</div><div class="iv">{{ user.createdAt | date:'longDate' }}</div></div>
+    </div>
+  </div>
+
+  <!-- Subscription & Plans -->
+  <div class="card">
+    <div class="sec-title" style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Subscription & Plan
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-ol" style="padding:4px 10px;font-size:12px;border-color:var(--accent);color:var(--accent);" (click)="showGrantModal = true">Grant Plan</button>
+      </div>
+    </div>
+    
+    <div *ngIf="user.plan || user.subscription; else noSub" class="info-grid">
+      <div class="ii"><div class="il">Plan Name</div><div class="iv">{{ user.plan?.name || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Status</div><div class="iv">
+        <span class="sp" [ngClass]="user.subscription?.status === 'ACTIVE' ? 'sp-active' : 'sp-inactive'">
+          {{ user.subscription?.status || 'INACTIVE' }}
+        </span>
+      </div></div>
+      <div class="ii"><div class="il">Remaining Sessions</div><div class="iv"><span class="badge" style="background:var(--accent);color:#fff;">{{ user.subscription?.remainingSessions || 0 }}</span></div></div>
+      <div class="ii"><div class="il">Expiry Date</div><div class="iv">{{ (user.subscription?.endDate | date:'mediumDate') || 'N/A' }}</div></div>
+      <div class="ii full">
+        <div class="il">Auto Renew</div>
+        <div class="iv" style="display:flex;align-items:center;gap:10px;">
+          <span [style.color]="user.subscription?.autoRenew ? 'var(--accent)' : 'var(--muted)'" style="font-weight:600;font-size:12px;text-transform:uppercase;">
+            {{ user.subscription?.autoRenew ? 'Enabled' : 'Disabled' }}
+          </span>
+          <button class="btn-ol" style="padding:2px 8px;font-size:11px;" (click)="toggleAutoRenew()" [disabled]="submitting">
+            {{ user.subscription?.autoRenew ? 'Stop' : 'Start' }}
+          </button>
+        </div>
+      </div>
+    </div>
+    <ng-template #noSub>
+      <div style="padding:30px;text-align:center;color:var(--muted);font-size:14px;">
+        No active subscription found.
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Profile / Health Info -->
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Health Profile
+    </div>
+    <div *ngIf="user.profile" class="info-grid">
+      <div class="ii"><div class="il">Age Range</div><div class="iv">{{ user.profile.ageRange || 'N/A' }}</div></div>
+      <div class="ii"><div class="il">Skin Type</div><div class="iv">{{ user.profile.skinType || 'N/A' }}</div></div>
+      <div class="ii full"><div class="il">Allergies</div><div class="iv">{{ user.profile.knownSkinAllergies?.join(', ') || 'None' }}</div></div>
+      <div class="ii full"><div class="il">Previous Treatments</div><div class="iv">{{ user.profile.previousTreatments?.join(', ') || 'None' }}</div></div>
+    </div>
+    <div *ngIf="!user.profile" style="padding:30px;text-align:center;color:var(--muted);font-size:14px;">
+      No health profile information available.
+    </div>
+  </div>
+
+  <!-- Analyzer History -->
+  <div class="card full">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Analyzer History
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Scan ID</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let res of analyzeResults">
+            <td style="font-family:monospace;font-size:12px;">{{ res.id }}</td>
+            <td><span class="sp" [ngClass]="res.status === 'success' ? 'sp-active' : 'sp-pending'">{{ res.status | titlecase }}</span></td>
+            <td style="color:var(--muted);font-size:13px;">{{ res.createdAt | date:'medium' }}</td>
+            <td>
+              <button class="btn-ol" style="padding:4px 10px;font-size:12px;" (click)="setSelectedResult(res)">View Result</button>
+            </td>
+          </tr>
+          <tr *ngIf="analyzeResults.length === 0">
+            <td colspan="4" style="text-align:center;padding:30px;color:var(--muted);">No scan history found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Simple Modals using absolute positioning or just conditional templates -->
+<!-- Grant Plan Modal -->
+<div *ngIf="showGrantModal" class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:center;justify-content:center;">
+  <div class="card" style="width:100%;max-width:400px;margin:20px;position:relative;">
+    <button (click)="showGrantModal = false" style="position:absolute;top:15px;right:15px;background:none;border:none;cursor:pointer;color:var(--muted);">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <h3 style="margin-bottom:20px;font-weight:700;">Grant Plan/Sessions</h3>
+    
+    <div style="display:flex;gap:10px;margin-bottom:20px;border-bottom:1px solid var(--border);">
+      <button (click)="grantTab = 'plan'" [style.border-bottom]="grantTab === 'plan' ? '2px solid var(--accent)' : 'none'" style="padding:10px;background:none;border:none;cursor:pointer;font-weight:600;font-size:14px;">Full Plan</button>
+      <button (click)="grantTab = 'sessions'" [style.border-bottom]="grantTab === 'sessions' ? '2px solid var(--accent)' : 'none'" style="padding:10px;background:none;border:none;cursor:pointer;font-weight:600;font-size:14px;">Sessions</button>
+    </div>
+
+    <div *ngIf="grantTab === 'plan'">
+      <form [formGroup]="subscriptionForm" (ngSubmit)="grantPlan(); showGrantModal = false">
+        <div class="input-group">
+          <label>Select Plan</label>
+          <select class="form-control" formControlName="planId" style="width:100%;height:45px;">
+            <option value="">Choose a plan...</option>
+            <option *ngFor="let p of pricingPlans" [value]="p.id">{{ p.name }} - {{ p.price | currency:'NGN' }}</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="subscriptionForm.invalid || submitting" style="margin-top:20px;">
+          {{ submitting ? 'Processing...' : 'Grant Plan' }}
+        </button>
+      </form>
+    </div>
+
+    <div *ngIf="grantTab === 'sessions'">
+      <form [formGroup]="grantSessionsForm" (ngSubmit)="grantSessions(); showGrantModal = false">
+        <div class="input-group">
+          <label>Number of Sessions</label>
+          <input type="number" class="form-control" formControlName="sessions" style="width:100%;"/>
+        </div>
+        <button type="submit" class="btn-primary" [disabled]="grantSessionsForm.invalid || submitting" style="margin-top:20px;background:var(--success);">
+          {{ submitting ? 'Processing...' : 'Grant Sessions' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Scan Result Modal -->
+<div *ngIf="selectedResult" class="modal-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;display:flex;align-items:center;justify-content:center;">
+  <div class="card" style="width:100%;max-width:800px;margin:20px;max-height:90vh;overflow-y:auto;position:relative;">
+    <button (click)="selectedResult = null" style="position:absolute;top:15px;right:15px;background:none;border:none;cursor:pointer;color:var(--muted);z-index:10;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    
+    <h3 style="margin-bottom:24px;font-weight:700;">Analysis Details</h3>
+    
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:30px;">
+      <div>
+        <h4 style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;">Original Image</h4>
+        <div style="background:var(--surface2);border-radius:12px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;min-height:300px;">
+          <img *ngIf="selectedResult.imageUrl" [src]="getFullImageUrl(selectedResult.imageUrl)" style="max-width:100%;max-height:500px;object-fit:contain;"/>
+          <div *ngIf="!selectedResult.imageUrl" style="color:var(--muted);">No image available</div>
+        </div>
+        <div style="margin-top:15px;font-size:13px;color:var(--muted);">
+          <div>ID: {{ selectedResult.id }}</div>
+          <div>Date: {{ selectedResult.createdAt | date:'medium' }}</div>
+        </div>
+      </div>
+      
+      <div>
+        <h4 style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;">Diagnosis</h4>
+        <div style="padding:15px;background:var(--surface2);border-radius:10px;border:1px solid var(--border);font-size:14px;line-height:1.6;margin-bottom:24px;">
+          {{ selectedResult.description || 'No description provided.' }}
+        </div>
+        
+        <h4 style="font-size:14px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;">AI Predictions</h4>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div *ngFor="let pred of selectedResult.predictions | keyvalue" style="padding:12px;border:1px solid var(--border);border-radius:8px;">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;font-weight:600;">
+              <span>{{ formatPredictionKey(pred.key) }}</span>
+              <span style="color:var(--accent);">{{ (pred.value * 100 | number:'1.0-2') }}%</span>
+            </div>
+            <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;">
+              <div [style.width]="(pred.value * 100) + '%'" style="height:100%;background:var(--accent);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>

@@ -1,0 +1,39 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search webhook logs..."/>
+  </div>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading webhook logs...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadLogs()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table>
+      <thead>
+        <tr><th>Log ID</th><th>Event</th><th>Status</th><th>Time</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let l of logs">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ l.id | slice:0:8 }}</td>
+          <td><div style="font-weight:600;">{{ l.event }}</div></td>
+          <td><span class="sp" [ngClass]="l.status ? statusMap[l.status.toLowerCase()] : 'sp-pending'">{{ (l.status || 'Pending') | titlecase }}</span></td>
+          <td style="color:var(--muted);font-size:12.5px;">{{ l.createdAt | date:'short' }}</td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;">View Payload</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

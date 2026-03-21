@@ -1,0 +1,53 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search admins..."/>
+  </div>
+  <button class="btn-ac" (click)="navigate('/admins/new')">
+    <svg viewBox="0 0 24 24" fill="#fff" style="width:16px;height:16px;margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Admin
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading admins...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadAdmins()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table>
+      <thead>
+        <tr><th width="80">ID</th><th>Admin Name</th><th>Email Address</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of admins" (click)="navigate('/admins', a.id || '')">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ a.id | slice:0:8 }}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="t-av" style="background:#4b5563">{{ getInitials(a.firstName + ' ' + a.lastName) }}</div>
+              <div style="font-weight:600;">{{ a.firstName }} {{ a.lastName }}</div>
+            </div>
+          </td>
+          <td style="color:var(--muted);font-size:13.5px;">{{ a.email }}</td>
+          <td><div class="user-role">{{ a.type }}</div></td>
+          <td>
+            <span class="sp" [ngClass]="a.isActive ? 'sp-active' : 'sp-inactive'">
+              {{ a.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="$event.stopPropagation(); navigate('/admins', a.id || '')">View</button>
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="$event.stopPropagation(); navigate('/admins/' + a.id + '/edit')">Edit</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

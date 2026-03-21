@@ -1,0 +1,45 @@
+<div class="toolbar">
+  <div class="srch-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="srch-inp" type="text" placeholder="Search transactions..."/>
+  </div>
+  <button class="btn-ol">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>Filter       
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <div *ngIf="loading" style="padding:40px;text-align:center;color:var(--muted);">
+    <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+    Loading transactions...
+  </div>
+
+  <div *ngIf="error" style="padding:40px;text-align:center;color:red;">
+    {{ error }}
+    <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="loadTransactions()">Retry</button>
+  </div>
+
+  <div class="tbl-wrap" *ngIf="!loading && !error">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Email / User</th><th>Reference</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of transactions" (click)="navigate('/transactions', t.id)">
+          <td style="color:var(--muted);font-size:12px;font-weight:600;">{{ t.id | slice:0:8 }}</td>
+          <td><div style="font-weight:600;">{{ t.customerEmail }}</div></td>
+          <td style="color:var(--muted);font-size:13px;">{{ t.reference }}</td>
+          <td style="color:var(--text);font-weight:700;">{{ t.amount | currency:'NGN':'₦' }}</td>
+          <td style="color:var(--muted);font-size:13px;">{{ t.method | uppercase }}</td>
+          <td style="color:var(--muted);font-size:12.5px;">{{ t.createdAt | date:'short' }}</td>
+          <td><span class="sp" [ngClass]="t.status ? statusMap[t.status.toLowerCase()] : 'sp-pending'">{{ (t.status || 'Pending') | titlecase }}</span></td>
+          <td>
+            <div style="display:flex;gap:5px;">
+              <button class="btn-ol" style="padding:4px 9px;font-size:12px;" (click)="stopPropagation($event); navigate('/transactions', t.id)">Details</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

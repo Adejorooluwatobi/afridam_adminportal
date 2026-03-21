@@ -1,0 +1,54 @@
+<div class="view-hero" *ngIf="scan || loading || error">
+  <div class="view-hdr">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+        <button class="btn-ol" style="padding:6px;border-radius:50%;" (click)="goBack()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+        <h2 style="font-size:20px;font-weight:700;">Scan Result: {{ scan?.type || 'Skin Analysis' }}</h2>
+        <span class="sp" [ngClass]="scan?.status === 'success' ? 'sp-active' : 'sp-inactive'" *ngIf="scan">{{ scan?.status | titlecase }}</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-left:42px;" *ngIf="scan">ID: {{ scan.id }} · Performed on {{ scan.createdAt | date:'medium' }}</p>
+    </div>
+    <div class="view-acts" *ngIf="scan">
+      <button class="btn-ol">Print Report</button>
+      <button class="btn-ac">Download Images</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:var(--muted);" *ngIf="loading">
+  <div class="loader-spinner" style="margin:0 auto 10px;"></div>
+  Loading scan details...
+</div>
+
+<div class="card" style="padding:40px;text-align:center;color:red;" *ngIf="error">
+  {{ error }}
+  <button class="btn-ol" style="margin-top:10px;display:block;margin-left:auto;margin-right:auto;" (click)="ngOnInit()">Retry</button>
+</div>
+
+<div class="form-grid" *ngIf="scan && !loading">
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      Diagnostic Findings
+    </div>
+    <p style="font-size:14.5px;line-height:1.7;color:var(--text);background:var(--surface2);padding:15px;border-radius:10px;border:1px solid var(--border);">
+      {{ scan.result?.findings || scan.result || 'No specific findings documented.' }}
+    </p>
+    <div *ngIf="scan.imageUrl" style="margin-top: 15px;">
+      <p style="font-weight:600;font-size:13px;margin-bottom:8px;">Analyzed Image</p>
+      <img [src]="scan.imageUrl" alt="Scan Image" style="max-width:100%; border-radius:8px;" />
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      Recommendations
+    </div>
+    <p style="font-size:14.5px;line-height:1.7;color:var(--text);padding:5px;">
+      {{ scan.result?.recommendations || scan.recommendation || 'No recommendations provided.' }}
+    </p>
+  </div>
+</div>
