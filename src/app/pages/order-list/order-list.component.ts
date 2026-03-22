@@ -69,11 +69,13 @@ export class OrderListComponent implements OnInit {
     this.deliveredOrders = 0;
 
     for (const o of this.orders) {
-      if (o.totalAmount) {
+      const st = (o.status || '').toUpperCase();
+      
+      // Only add to revenue if the order is confirmed/delivered (not pending, active, or cancelled)
+      if (o.totalAmount && st !== 'PENDING' && st !== 'CANCELLED' && st !== 'PROCESSING' && st !== 'SHIPPED') {
         this.totalRevenue += o.totalAmount;
       }
       
-      const st = (o.status || '').toUpperCase();
       if (st === 'PENDING') {
         this.pendingOrders++;
       } else if (st === 'DELIVERED') {
