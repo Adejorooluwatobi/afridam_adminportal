@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.OPERATIONS_ADMIN || user.type === AdminType.MEDICAL_REVIEWER">
+    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.MEDICAL_REVIEWER">
       <div class="nav-label">Results</div>
       <div class="nav-item" routerLink="/page/scans" routerLinkActive="active" data-tip="Scans">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h7"/><circle cx="17.5" cy="17.5" r="2.5"/><line x1="19.5" y1="19.5" x2="22" y2="22"/></svg>
@@ -50,7 +50,7 @@
     </div>
 
     <!-- E-commerce Section -->
-    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.OPERATIONS_ADMIN || user.type === AdminType.VENDOR_MANAGER">
+    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.OPERATIONS_ADMIN || user.type === AdminType.VENDOR_MANAGER || user.type === AdminType.MEDICAL_REVIEWER">
       <div class="nav-label">Ecommerce</div>
       <div class="nav-item" routerLink="/page/products" routerLinkActive="active" data-tip="Products">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -71,7 +71,7 @@
     </div>
 
     <!-- Financials Section -->
-    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.OPERATIONS_ADMIN || user.type === AdminType.FINANCE_ADMIN">
+    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.FINANCE_ADMIN">
       <div class="nav-label">Finance</div>
       <div class="nav-item" routerLink="/page/transactions" routerLinkActive="active" data-tip="Transactions">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
@@ -88,7 +88,7 @@
     </div>
 
     <!-- System Section -->
-    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN || user.type === AdminType.OPERATIONS_ADMIN">
+    <div class="nav-section" *ngIf="user.type === AdminType.SUPER_ADMIN">
       <div class="nav-label">System</div>
       <div class="nav-item" routerLink="/page/admins" routerLinkActive="active" data-tip="Admins">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
