@@ -18,7 +18,7 @@ export class AdminViewComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
+    public router: Router,
     private adminService: AdminService,
     private toastr: ToastrService,
     private cdr: ChangeDetectorRef,

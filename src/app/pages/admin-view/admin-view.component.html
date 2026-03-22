@@ -18,7 +18,7 @@
       <button class="btn-ol" (click)="toggleActiveStatus()">{{ admin.isActive ? 'Deactivate' : 'Activate' }}</button>
       <button class="btn-ol" (click)="toggleSuspensionStatus()">{{ admin.isSuspended ? 'Unsuspend' : 'Suspend' }}</button>
       <button class="btn-ol">Reset Password</button>
-      <button class="btn-ac">Edit Admin</button>
+      <button class="btn-ac" (click)="router.navigate(['/page/admins/' + admin.id + '/edit'])">Edit Admin</button>
     </div>
   </div>
 </div>

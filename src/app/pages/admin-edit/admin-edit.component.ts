@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { Admin } from '../../models/admin.model';
+import { AdminType } from '../../models/admin-type.enum';
 import { ToastrService } from '../../services/toastr.service';
 
 @Component({
@@ -16,10 +17,12 @@ export class AdminEditComponent implements OnInit {
   admin: Admin | null = null;
   loading = false;
   submitting = false;
+  AdminType = AdminType;
+  adminRoles = Object.values(AdminType);
 
   constructor(
     private route: ActivatedRoute,
-    private router: Router,
+    public router: Router,
     private adminService: AdminService,
     private toastr: ToastrService,
     private cdr: ChangeDetectorRef,
