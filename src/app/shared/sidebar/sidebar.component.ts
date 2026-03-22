@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
+import { AdminType } from '../../models/admin-type.enum';
 
 @Component({
   selector: 'app-sidebar',
@@ -13,6 +14,8 @@ import { AuthService } from '../../services/auth.service';
 export class SidebarComponent {
   @Input() isOpen = false;
   @Input() isCollapsed = false;
+
+  AdminType = AdminType;
 
   constructor(public authService: AuthService) {}
 }

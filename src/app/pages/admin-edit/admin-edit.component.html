@@ -42,8 +42,8 @@
       </div>
       <div class="fg">
         <label class="fl">Assigned Role</label>
-        <select class="fs" name="type" [(ngModel)]="admin.type">
-          <option [value]="admin.type">{{ admin.type }}</option>
+        <select class="fi" name="type" [(ngModel)]="admin.type" required>
+          <option *ngFor="let role of adminRoles" [value]="role">{{ role }}</option>
         </select>
       </div>
     </div>
